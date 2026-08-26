@@ -1,23 +1,43 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Archivo, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import Header from "@/components/site/Header";
+import Footer from "@/components/site/Footer";
+import SmoothScroll from "@/components/site/SmoothScroll";
 import { Toaster } from "react-hot-toast";
+import { Analytics } from "@vercel/analytics/next";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const archivo = Archivo({
+  variable: "--font-archivo",
+  subsets: ["latin"],
+  axes: ["wdth"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
+  weight: ["400", "500"],
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "TiruPati Precast",
-  description: "Best Precast Concrete Manufacturer in India",
+  title: {
+    default: "Tirupati Precast — The Power of Precast",
+    template: "%s — Tirupati Precast",
+  },
+  description:
+    "Manufacturer of 75mm Single Panel Compound Wall, Precast 'U' Drain, Earth Retaining Wall and all types of precast products. ISO 9001:2015. 16 branches across India.",
+  metadataBase: new URL("https://www.tirupatiprecast.in"),
+  openGraph: {
+    title: "Tirupati Precast — The Power of Precast",
+    description:
+      "Precast compound walls, U-drains and retaining walls, factory-cast and erected fast. 16 branches across India. ISO 9001:2015.",
+    images: ["/images/1.jpg"],
+  },
 };
 
 export default function RootLayout({
@@ -26,15 +46,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gradient-to-b from-purple-50 to-white`}
+        className={`${archivo.variable} ${inter.variable} ${plexMono.variable} bg-paper text-ink font-sans antialiased selection:bg-red selection:text-paper`}
       >
-        <Toaster toastOptions={{ duration: 3000 }} />
-
-        <Header />
-        {children}
-        <Footer />
+        <SmoothScroll>
+          <Toaster toastOptions={{ duration: 3000 }} />
+          <Header />
+          {children}
+          <Footer />
+        </SmoothScroll>
+        <Analytics />
       </body>
     </html>
   );

@@ -1,25 +1,25 @@
-'use client'
-import React, { useRef } from 'react'
-import Hero from '@/components/Hero'
-import About from '@/components/About'
-import OurProduct from '@/components/OurProduct'
-import CarouselDemo from '@/components/CarouselDemo'
-import { Progressbar } from '@/components/Progressbar'
+import Hero from "@/components/home/Hero";
+import ClientStrip from "@/components/home/ClientStrip";
+import Intro from "@/components/home/Intro";
+import ProductsIndex from "@/components/home/ProductsIndex";
+import ProcessSection from "@/components/home/ProcessSection";
+import AwardBand from "@/components/home/AwardBand";
+import VideoBand from "@/components/home/VideoBand";
+import NetworkBand from "@/components/home/NetworkBand";
 
 const HomePage = () => {
-  const mainRef = useRef<HTMLElement | null>(null);
-  
   return (
-    <main ref={mainRef} className="overflow-x-hidden">
-      <Progressbar target={mainRef} />
+    <main className="overflow-x-clip">
       <Hero />
-      <div id="about">
-        <About />
-      </div>
-      <OurProduct />
-      <CarouselDemo />
+      <ClientStrip />
+      <Intro />
+      <ProductsIndex />
+      <ProcessSection />
+      <AwardBand />
+      <VideoBand />
+      <NetworkBand />
     </main>
-  )
-}
+  );
+};
 
-export default HomePage
+export default HomePage;
